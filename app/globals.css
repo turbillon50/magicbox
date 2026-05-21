@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 8%;
+    --surface: 0 0% 98%;
+    --surface-high: 0 0% 96%;
+    --surface-low: 0 0% 99%;
+    --border: 240 6% 90%;
+    --ring: 263 80% 65%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 40%;
+    --primary: 263 80% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 10% 12%;
+    --destructive: 350 80% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --radius-sm: 6px;
+  }
+
+  html[data-theme="dark"] {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 96%;
+    --surface: 240 8% 8%;
+    --surface-high: 240 7% 12%;
+    --surface-low: 240 9% 6%;
+    --border: 240 6% 18%;
+    --ring: 263 80% 65%;
+    --muted: 240 6% 16%;
+    --muted-foreground: 240 4% 64%;
+    --primary: 263 80% 70%;
+    --primary-foreground: 240 10% 4%;
+    --secondary: 240 6% 14%;
+    --secondary-foreground: 0 0% 96%;
+    --destructive: 350 80% 55%;
+    --destructive-foreground: 0 0% 100%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  ::selection {
+    @apply bg-accent-violet/30 text-foreground;
+  }
+}
+
+@layer components {
+  .container {
+    @apply mx-auto w-full max-w-screen-xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-br from-foreground via-accent-violet to-accent-cyan bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply bg-surface/60 backdrop-blur-xl border border-border;
+  }
+
+  .mesh-bg {
+    background-image:
+      radial-gradient(at 20% 10%, hsl(263 80% 65% / 0.15) 0px, transparent 50%),
+      radial-gradient(at 80% 20%, hsl(190 90% 55% / 0.12) 0px, transparent 50%),
+      radial-gradient(at 50% 80%, hsl(160 70% 50% / 0.1) 0px, transparent 50%);
+  }
+
+  .bg-gradient-radial {
+    background-image: radial-gradient(circle at center, var(--tw-gradient-stops));
+  }
+}
